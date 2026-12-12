@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/LMDB.jl",
+    "ref": "dogfood",
+    "sha": "029c338dab880bae326a35415a87c76984a2ed28"
+  },
+  "upstream": {
+    "repo": "JuliaDatabases/LMDB.jl",
+    "ref": "main",
+    "sha": "ee2d444c378be6d3ee620c2e6324f9bd2b81015f"
+  },
+  "problems": [
+    {
+      "id": "cenum-1",
+      "title": "LMDB with CEnum 1",
+      "summary": "The CEnum bound in LMDB 3.0.1 excludes environments that require CEnum 1. The change retains the earlier supported versions.",
+      "role": "fix",
+      "upstream_refs": [
+        {
+          "url": "https://github.com/JuliaDatabases/LMDB.jl/pull/82",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "029c338dab880bae326a35415a87c76984a2ed28"
+        ],
+        "commits": []
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "029c338dab880bae326a35415a87c76984a2ed28",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load LMDB",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "LMDB 3.0.1 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
